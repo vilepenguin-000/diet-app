@@ -1,0 +1,32 @@
+// Prisma schema for the diet tracker.
+// Single-user v1: UserSettings is a singleton row (id=1).
+// Nutrition values are stored as Float — they're estimates and exact precision
+// is not meaningful for a calorie tracker.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model FoodEntry {
+  id                 Int      @id @default(autoincrement())
+  foodName           String
+  caloriesPerServing Float
+  protein            Float
+  carbs              Float
+  fat                Float
+  quantity           Float
+  servingUnit        String   @default("g")
+  loggedAt           DateTime @default(now())
+
+  @@index([loggedAt])
+}
+
+model UserSettings {
+  id               Int @id @default(1)
+  dailyCalorieGoal Int @default(2000)
+}
